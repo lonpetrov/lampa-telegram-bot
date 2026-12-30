@@ -1,0 +1,7 @@
+lampa.example.com {
+    @lampa path /plugin.js/* /queue/*
+    handle @lampa {
+        reverse_proxy 127.0.0.1:8787
+    }
+    respond 404
+}

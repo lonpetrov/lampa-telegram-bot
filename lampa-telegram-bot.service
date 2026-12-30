@@ -1,0 +1,23 @@
+[Unit]
+Description=Telegram film inbox for Lampa
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=lampa-telegram-bot
+StateDirectoryMode=0700
+LoadCredential=credentials.json:/etc/lampa-telegram-bot/credentials.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/lampa-telegram-bot/bot.py --credentials ${CREDENTIALS_DIRECTORY}/credentials.json --data-dir /var/lib/lampa-telegram-bot --bind 127.0.0.1 --port 8787 --url https://lampa.example.com
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
